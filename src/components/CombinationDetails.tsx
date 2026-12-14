@@ -30,6 +30,16 @@ const CombinationDetails: React.FC<CombinationDetailsProps> = ({ data }) => {
     );
   }
 
+  const boxesPerCarton = data.carton.boxesOrBundlesPerCarton;
+  const boxesPerBundle = data.bundle.count ?? (
+    data.bundle.numBoxX !== undefined && data.bundle.numBoxY !== undefined && data.bundle.numBoxZ !== undefined
+      ? data.bundle.numBoxX * data.bundle.numBoxY * data.bundle.numBoxZ
+      : undefined
+  );
+  const bundlesPerCarton = boxesPerBundle !== undefined && boxesPerBundle > 0
+    ? boxesPerCarton / boxesPerBundle
+    : undefined;
+
   return (
     <div style={{
       backgroundColor: '#fff',
@@ -207,8 +217,11 @@ const CombinationDetails: React.FC<CombinationDetailsProps> = ({ data }) => {
                <span style={{ fontWeight: '500' }}>{data.carton.cartonThickness || 'N/A'} mm</span>
              </div>
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-              <span style={{ color: '#6c757d' }}>Kutu/Bundle Sayısı:</span>
-              <span style={{ fontWeight: '500' }}>{data.carton.boxesOrBundlesPerCarton || 'N/A'}</span>
+              <span style={{ color: '#6c757d' }}>Koli İçi Adet:</span>
+              <span style={{ fontWeight: '500' }}>
+                {boxesPerCarton !== undefined ? `${boxesPerCarton} kutu` : 'N/A'}
+                {data.bundle.enabled && bundlesPerCarton !== undefined && ` (${bundlesPerCarton} bundle)`}
+              </span>
             </div>
              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                <span style={{ color: '#6c757d' }}>Koli Verimliliği:</span>
@@ -244,7 +257,7 @@ const CombinationDetails: React.FC<CombinationDetailsProps> = ({ data }) => {
           <div style={{ display: 'grid', gap: '8px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
               <span style={{ color: '#6c757d' }}>Boyut:</span>
-              <span style={{ fontWeight: '500' }}>{data.pallet.length} x {data.pallet.width} x {data.pallet.stackHeight} mm</span>
+              <span style={{ fontWeight: '500' }}>{data.pallet.length} x {data.pallet.width} x {data.pallet.stackHeight} cm</span>
             </div>
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
               <span style={{ color: '#6c757d' }}>Palet İçi Toplam Koli:</span>

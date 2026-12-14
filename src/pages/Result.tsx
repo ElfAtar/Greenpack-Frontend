@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useMemo } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import api from '../services/api';
+import { formatScenarioRunDate } from '../utils/scenarioDateTime';
 import type { 
   DefaultComboInfo, 
   // CombinationResult, 
@@ -2443,7 +2444,7 @@ const Result: React.FC = () => {
                   color: '#495057',
                   fontWeight: '600'
                 }}>
-                  {runDateTime ? new Date(runDateTime).toLocaleString('tr-TR', {
+                  {runDateTime ? formatScenarioRunDate(runDateTime, {
                     day: 'numeric',
                     month: 'long',
                     year: 'numeric',
@@ -2701,7 +2702,7 @@ const Result: React.FC = () => {
                       fontWeight: '600',
                       color: '#495057'
                     }}>
-                      {new Date(runDateTime).toLocaleString('tr-TR', {
+                      {formatScenarioRunDate(runDateTime, {
                         year: 'numeric',
                         month: 'long',
                         day: 'numeric',

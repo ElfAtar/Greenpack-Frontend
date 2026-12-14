@@ -23,6 +23,7 @@ export interface CartonDto {
   cartonWidth: number;
   cartonHeight: number;
   cartonThickness: number;
+  /** Total box count in the carton, including when bundles are enabled. */
   boxesOrBundlesPerCarton: number;
   numBundleOrBoxX: number;
   numBundleOrBoxY: number;

@@ -370,7 +370,7 @@ const ScenariosTable: React.FC<ScenariosTableProps> = ({ scenarios, onDelete, on
                       </div>
                     </div>
                   </td>
-                  <td>
+                  <td style={{ textAlign: 'center' }}>
                     <span 
                       style={{
                         backgroundColor: '#fff3e0',

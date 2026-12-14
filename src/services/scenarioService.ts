@@ -1,6 +1,7 @@
 import type { Scenario } from '../components/ScenariosTable'
 import type { DefaultValues } from '../types';
 import api from './api';
+import { formatScenarioRunDate, parseScenarioRunDate } from '../utils/scenarioDateTime';
 
 export interface ScenarioFile {
   filename: string
@@ -74,11 +75,11 @@ export class ScenarioService {
           runMode: getTurkishRunMode(apiScenario.runMode),
           productDisplay: apiScenario.name, // Use the name field from backend (should contain actual product name)
           notes: apiScenario.notes,
-          runDate: `${new Date(apiScenario.runDateTime).toLocaleDateString('tr-TR', {
+          runDate: `${formatScenarioRunDate(apiScenario.runDateTime, {
             year: 'numeric',
             month: '2-digit',
             day: '2-digit'
-          })}\n${new Date(apiScenario.runDateTime).toLocaleTimeString('tr-TR', {
+          })}\n${formatScenarioRunDate(apiScenario.runDateTime, {
             hour: '2-digit',
             minute: '2-digit'
           })}`,
@@ -91,7 +92,7 @@ export class ScenarioService {
           creatorUser: apiScenario.createdBy,
           lastModifierUser: apiScenario.createdBy,
           status: true, // All scenarios from DB are active
-          runDateTime: new Date(apiScenario.runDateTime) // Add raw date for sorting
+          runDateTime: parseScenarioRunDate(apiScenario.runDateTime) // Add raw date for sorting
         };
       })
     } catch (error) {
@@ -137,4 +138,4 @@ export class ScenarioService {
       throw error;
     }
   }
-} 
+}
