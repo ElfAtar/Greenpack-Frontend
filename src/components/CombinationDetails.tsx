@@ -127,25 +127,25 @@ const CombinationDetails: React.FC<CombinationDetailsProps> = ({ data }) => {
             )}
                 {data.bundle.numBoxX !== undefined && (
                   <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                    <span style={{ color: '#6c757d' }}>X Ekseni:</span>
+                    <span style={{ color: '#6c757d' }}>Boy:</span>
                     <span style={{ fontWeight: '500' }}>{data.bundle.numBoxX}</span>
                   </div>
                 )}
                 {data.bundle.numBoxY !== undefined && (
                   <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                    <span style={{ color: '#6c757d' }}>Y Ekseni:</span>
+                    <span style={{ color: '#6c757d' }}>Yükseklik:</span>
                     <span style={{ fontWeight: '500' }}>{data.bundle.numBoxY}</span>
                   </div>
                 )}
                 {data.bundle.numBoxZ !== undefined && (
                   <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                    <span style={{ color: '#6c757d' }}>Z Ekseni:</span>
+                    <span style={{ color: '#6c757d' }}>En:</span>
                     <span style={{ fontWeight: '500' }}>{data.bundle.numBoxZ}</span>
                   </div>
                 )}
                 {data.bundle.bundleWidth !== undefined && (
                   <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                    <span style={{ color: '#6c757d' }}>Bundle Genişlik:</span>
+                    <span style={{ color: '#6c757d' }}>Bundle Boy:</span>
                     <span style={{ fontWeight: '500' }}>{data.bundle.bundleWidth} mm</span>
                   </div>
                 )}
@@ -157,7 +157,7 @@ const CombinationDetails: React.FC<CombinationDetailsProps> = ({ data }) => {
                 )}
                 {data.bundle.bundleThickness !== undefined && (
                   <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                    <span style={{ color: '#6c757d' }}>Bundle Kalınlık:</span>
+                    <span style={{ color: '#6c757d' }}>Bundle En:</span>
                     <span style={{ fontWeight: '500' }}>{data.bundle.bundleThickness} mm</span>
                   </div>
                 )}

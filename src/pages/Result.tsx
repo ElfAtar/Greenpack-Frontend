@@ -2849,9 +2849,9 @@ const Result: React.FC = () => {
                       Bundle Ayarları
                     </div>
                     <div style={{ fontSize: '11px', color: '#6c757d' }}>
-                      <div>Max Kutu Sayısı Bundle: {defaultValues.MaxNumBoxesInABundle}</div>
-                      <div>Max Kutu Sayısı Herhangi Boyut: {defaultValues.MaxNumBoxesInAnyBundleDimension}</div>
-                      <div>Max Kutu Sayısı Koli İçi: {defaultValues.MaxNumBoxesStackedInCarton}</div>
+                      <div>Bundle başına max kutu sayısı: {defaultValues.MaxNumBoxesInABundle}</div>
+                      <div>Bir boyutta max kutu sayısı: {defaultValues.MaxNumBoxesInAnyBundleDimension}</div>
+                      <div>Koli içinde max kutu sayısı: {defaultValues.MaxNumBoxesStackedInCarton}</div>
                     </div>
                   </div>
 
