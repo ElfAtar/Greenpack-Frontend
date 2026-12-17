@@ -193,28 +193,28 @@ const CombinationDetails: React.FC<CombinationDetailsProps> = ({ data }) => {
               <span style={{ fontWeight: '500' }}>{data.carton.cartonKey}</span>
             </div>
              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-               <span style={{ color: '#6c757d' }}>İç Genişlik:</span>
+               <span style={{ color: '#6c757d' }}>İç En (X):</span>
                <span style={{ fontWeight: '500' }}>{data.carton.width} mm</span>
              </div>
              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-               <span style={{ color: '#6c757d' }}>İç Yükseklik:</span>
-               <span style={{ fontWeight: '500' }}>{data.carton.height} mm</span>
-             </div>
-             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-               <span style={{ color: '#6c757d' }}>İç Kalınlık:</span>
+               <span style={{ color: '#6c757d' }}>İç Boy (Y):</span>
                <span style={{ fontWeight: '500' }}>{data.carton.thickness} mm</span>
              </div>
+             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+               <span style={{ color: '#6c757d' }}>İç Yükseklik (Z):</span>
+               <span style={{ fontWeight: '500' }}>{data.carton.height} mm</span>
+             </div>
                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-                 <span style={{ color: '#6c757d' }}>Dış Genişlik:</span>
+                 <span style={{ color: '#6c757d' }}>Dış En (X):</span>
                  <span style={{ fontWeight: '500' }}>{data.carton.cartonWidth || 'N/A'} mm</span>
                </div>
              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-               <span style={{ color: '#6c757d' }}>Dış Yükseklik:</span>
-               <span style={{ fontWeight: '500' }}>{data.carton.cartonHeight || 'N/A'} mm</span>
+               <span style={{ color: '#6c757d' }}>Dış Boy (Y):</span>
+               <span style={{ fontWeight: '500' }}>{data.carton.cartonThickness || 'N/A'} mm</span>
              </div>
              <div style={{ display: 'flex', justifyContent: 'space-between' }}>
-               <span style={{ color: '#6c757d' }}>Dış Kalınlık:</span>
-               <span style={{ fontWeight: '500' }}>{data.carton.cartonThickness || 'N/A'} mm</span>
+               <span style={{ color: '#6c757d' }}>Dış Yükseklik (Z):</span>
+               <span style={{ fontWeight: '500' }}>{data.carton.cartonHeight || 'N/A'} mm</span>
              </div>
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
               <span style={{ color: '#6c757d' }}>Koli İçi Adet:</span>
