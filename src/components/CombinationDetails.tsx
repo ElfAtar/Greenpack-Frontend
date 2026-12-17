@@ -106,7 +106,7 @@ const CombinationDetails: React.FC<CombinationDetailsProps> = ({ data }) => {
           <div style={{ display: 'grid', gap: '8px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between' }}>
               <span style={{ color: '#6c757d' }}>Boyut:</span>
-              <span style={{ fontWeight: '500' }}>{data.box.width} x {data.box.height} x {data.box.thickness} mm</span>
+              <span style={{ fontWeight: '500' }}>{data.box.width} x {data.box.thickness} x {data.box.height} mm</span>
             </div>
             <span style={{ fontSize: '18px' }}></span>
             <span style={{ color: '#dc2626' }}>📚 Bundle Bilgileri</span> 
