@@ -1,8 +1,9 @@
-import React from 'react';
+import React, { useRef } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { Edges, Text } from '@react-three/drei';
 import type { PalletDto } from '../types/visualization';
 import FittedPalletScene from './FittedPalletScene';
+import MeasurementLabels, { MeasurementLabelOverlay } from './MeasurementLabels';
 
 /** Axes
  *  X = pallet.width  (t1/t2, long side)
@@ -368,6 +369,7 @@ function W2WithPropagationFromNegative({
 
 // ---------- main ----------
 export default function PalletViewThreeJS({ pallet }: { pallet: PalletDto }) {
+  const labelElements = useRef<(HTMLDivElement | null)[]>([null, null, null]);
   const dims = {
     width: num((pallet as any)?.width, 120),
     length: num((pallet as any)?.length, 100),
@@ -447,71 +449,15 @@ export default function PalletViewThreeJS({ pallet }: { pallet: PalletDto }) {
         />
 
         </FittedPalletScene>
+        <MeasurementLabels elements={labelElements} />
         {/* No OrbitControls: view is fixed */}
       </Canvas>
 
-      <div style={{
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        width: '100%',
-        height: '100%',
-        pointerEvents: 'none',
-        zIndex: 10
-      }}>
-        <div style={{
-          position: 'absolute',
-          bottom: '35%',
-          left: '20%',
-          transform: 'translateY(-50%)',
-          backgroundColor: 'rgba(255, 255, 255, 0.95)',
-          padding: '2px 4px',
-          borderRadius: '2px',
-          fontSize: '10px',
-          fontWeight: 'bold',
-          color: '#2563eb',
-          border: '1px solid #2563eb',
-          boxShadow: '0 1px 2px rgba(0,0,0,0.2)',
-          whiteSpace: 'nowrap'
-        }}>
-          {`W: ${dims.width.toFixed(1)}`}
-        </div>
-
-        <div style={{
-          position: 'absolute',
-          right: '20%',
-          top: '58%',
-          backgroundColor: 'rgba(255, 255, 255, 0.95)',
-          padding: '2px 4px',
-          borderRadius: '2px',
-          fontSize: '10px',
-          fontWeight: 'bold',
-          color: '#16a34a',
-          border: '1px solid #16a34a',
-          boxShadow: '0 1px 2px rgba(0,0,0,0.2)',
-          whiteSpace: 'nowrap'
-        }}>
-          {`L: ${dims.length.toFixed(1)}`}
-        </div>
-
-        <div style={{
-          position: 'absolute',
-          top: '30%',
-          left: '25%',
-          transform: 'translateX(-50%)',
-          backgroundColor: 'rgba(255, 255, 255, 0.95)',
-          padding: '2px 4px',
-          borderRadius: '2px',
-          fontSize: '10px',
-          fontWeight: 'bold',
-          color: '#dc2626',
-          border: '1px solid #dc2626',
-          boxShadow: '0 1px 2px rgba(0,0,0,0.2)',
-          whiteSpace: 'nowrap'
-        }}>
-          {`H: ${displayPalletHeight.toFixed(1)}`}
-        </div>
-      </div>
+      <MeasurementLabelOverlay elements={labelElements} labels={[
+        { text: `W: ${dims.width.toFixed(1)}`, color: "#2563eb" },
+        { text: `H: ${displayPalletHeight.toFixed(1)}`, color: "#dc2626" },
+        { text: `L: ${dims.length.toFixed(1)}`, color: "#16a34a" },
+      ]} />
     </div>
   );
 }

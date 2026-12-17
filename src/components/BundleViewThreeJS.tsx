@@ -1,8 +1,9 @@
-import { useMemo } from 'react';
+import { useMemo, useRef } from 'react';
 import { Canvas, useThree } from '@react-three/fiber';
 import { Edges, PerspectiveCamera } from '@react-three/drei';
 import type { BundleDto, BoxDto } from '../types/visualization';
 import { getBundleCamera } from '../utils/bundleCamera';
+import MeasurementLabels, { MeasurementLabelOverlay } from './MeasurementLabels';
 
 interface Props {
   bundle: BundleDto;
@@ -17,6 +18,7 @@ function BundleCamera({ width, height, thickness }: { width: number; height: num
 }
 
 export default function BundleViewThreeJS({ bundle }: Props) {
+  const labelElements = useRef<(HTMLDivElement | null)[]>([null, null, null]);
   const countX = bundle.numBoxX ?? 1;
   const countY = bundle.numBoxY ?? 1;
   const countZ = bundle.numBoxZ ?? 1;
@@ -46,6 +48,10 @@ export default function BundleViewThreeJS({ bundle }: Props) {
       <Canvas gl={{ preserveDrawingBuffer: true }}>
         {/* Fixed camera looking at the origin; no controls so it won't move */}
         <BundleCamera width={totalX} height={totalY} thickness={totalZ} />
+        <MeasurementLabels elements={labelElements} bounds={{
+          min: [-totalX / 2, -totalY / 2, -totalZ / 2],
+          max: [totalX / 2, totalY / 2, totalZ / 2],
+        }} />
 
          {/* Lighting */}
          <ambientLight intensity={0.6} />
@@ -71,69 +77,11 @@ export default function BundleViewThreeJS({ bundle }: Props) {
         )}
       </Canvas>
 
-      <div style={{
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        width: '100%',
-        height: '100%',
-        pointerEvents: 'none',
-        zIndex: 10
-      }}>
-        <div style={{
-          position: 'absolute',
-          right: '130px',
-          top: '65%',
-          transform: 'translateY(-50%)',
-          backgroundColor: 'rgba(255, 255, 255, 0.95)',
-          padding: '2px 4px',
-          borderRadius: '2px',
-          fontSize: '10px',
-          fontWeight: 'bold',
-          color: '#2563eb',
-          border: '1px solid #2563eb',
-          boxShadow: '0 1px 2px rgba(0,0,0,0.2)',
-          whiteSpace: 'nowrap'
-        }}>
-          {`W: ${countX} x ${sx.toFixed(1)} = ${width.toFixed(1)}`}
-        </div>
-
-        <div style={{
-          position: 'absolute',
-          top: '50%',
-          left: '15%',
-          transform: 'translateX(-50%)',
-          backgroundColor: 'rgba(255, 255, 255, 0.95)',
-          padding: '2px 4px',
-          borderRadius: '2px',
-          fontSize: '10px',
-          fontWeight: 'bold',
-          color: '#dc2626',
-          border: '1px solid #dc2626',
-          boxShadow: '0 1px 2px rgba(0,0,0,0.2)',
-          whiteSpace: 'nowrap'
-        }}>
-          {`H: ${countY} x ${sy.toFixed(1)} = ${height.toFixed(1)}`}
-        </div>
-
-        <div style={{
-          position: 'absolute',
-          right: '70%',
-          top: '85%',
-          transform: 'translateY(-50%)',
-          backgroundColor: 'rgba(255, 255, 255, 0.95)',
-          padding: '2px 4px',
-          borderRadius: '2px',
-          fontSize: '10px',
-          fontWeight: 'bold',
-          color: '#16a34a',
-          border: '1px solid #16a34a',
-          boxShadow: '0 1px 2px rgba(0,0,0,0.2)',
-          whiteSpace: 'nowrap'
-        }}>
-          {`T: ${countZ} x ${sz.toFixed(1)} = ${thickness.toFixed(1)}`}
-        </div>
-      </div>
+      <MeasurementLabelOverlay elements={labelElements} labels={[
+        { text: `W: ${countX} x ${sx.toFixed(1)} = ${width.toFixed(1)}`, color: "#2563eb" },
+        { text: `H: ${countY} x ${sy.toFixed(1)} = ${height.toFixed(1)}`, color: "#dc2626" },
+        { text: `T: ${countZ} x ${sz.toFixed(1)} = ${thickness.toFixed(1)}`, color: "#16a34a" },
+      ]} />
     </div>
   );
 }

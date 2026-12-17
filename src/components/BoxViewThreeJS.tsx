@@ -1,15 +1,17 @@
-import { useMemo } from 'react';
+import { useMemo, useRef } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { PerspectiveCamera } from '@react-three/drei';
 import { MathUtils } from 'three';
 import type { BoxDto } from '../types/visualization';
 import { Edges } from '@react-three/drei';
+import MeasurementLabels, { MeasurementLabelOverlay } from './MeasurementLabels';
 
 interface Props {
   box: BoxDto;
 }
 
 export default function BoxViewThreeJS({ box }: Props) {
+  const labelElements = useRef<(HTMLDivElement | null)[]>([null, null, null]);
   // Box dimensions
   const width = box.width;
   const height = box.height;
@@ -41,6 +43,10 @@ export default function BoxViewThreeJS({ box }: Props) {
           position={camera.position}
           onUpdate={(self) => self.lookAt(0, 0, 0)}
         />
+        <MeasurementLabels elements={labelElements} bounds={{
+          min: [-width / 2, -height / 2, -thickness / 2],
+          max: [width / 2, height / 2, thickness / 2],
+        }} />
 
         {/* Lighting */}
         <ambientLight intensity={0.6} />
@@ -54,68 +60,11 @@ export default function BoxViewThreeJS({ box }: Props) {
         </mesh>
       </Canvas>
 
-      <div style={{
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        width: '100%',
-        height: '100%',
-        pointerEvents: 'none',
-        zIndex: 10
-      }}>
-        <div style={{
-          position: 'absolute',
-          right: '110px',
-          top: '65%',
-          transform: 'translateY(-50%)',
-          backgroundColor: 'rgba(255, 255, 255, 0.95)',
-          padding: '2px 4px',
-          borderRadius: '2px',
-          fontSize: '10px',
-          fontWeight: 'bold',
-          color: '#2563eb',
-          border: '1px solid #2563eb',
-          boxShadow: '0 1px 2px rgba(0,0,0,0.2)',
-          whiteSpace: 'nowrap'
-        }}>
-          {`W: ${width.toFixed(1)}`}
-        </div>
-
-        <div style={{
-          position: 'absolute',
-          top: '50%',
-          left: '20%',
-          transform: 'translateX(-50%)',
-          backgroundColor: 'rgba(255, 255, 255, 0.95)',
-          padding: '2px 4px',
-          borderRadius: '2px',
-          fontSize: '10px',
-          fontWeight: 'bold',
-          color: '#dc2626',
-          border: '1px solid #dc2626',
-          boxShadow: '0 1px 2px rgba(0,0,0,0.2)',
-          whiteSpace: 'nowrap'
-        }}>
-          {`H: ${height.toFixed(1)}`}
-        </div>
-
-        <div style={{
-          position: 'absolute',
-          bottom: '5%',
-          left: '35%',
-          backgroundColor: 'rgba(255, 255, 255, 0.95)',
-          padding: '2px 4px',
-          borderRadius: '2px',
-          fontSize: '10px',
-          fontWeight: 'bold',
-          color: '#16a34a',
-          border: '1px solid #16a34a',
-          boxShadow: '0 1px 2px rgba(0,0,0,0.2)',
-          whiteSpace: 'nowrap'
-        }}>
-          {`T: ${thickness.toFixed(1)}`}
-        </div>
-      </div>
+      <MeasurementLabelOverlay elements={labelElements} labels={[
+        { text: `W: ${width.toFixed(1)}`, color: "#2563eb" },
+        { text: `H: ${height.toFixed(1)}`, color: "#dc2626" },
+        { text: `T: ${thickness.toFixed(1)}`, color: "#16a34a" },
+      ]} />
     </div>
   );
 }

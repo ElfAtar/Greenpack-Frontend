@@ -1,10 +1,11 @@
-import { useMemo } from 'react';
+import { useMemo, useRef } from 'react';
 import { Canvas, useThree } from '@react-three/fiber';
 import { Edges, PerspectiveCamera } from '@react-three/drei';
 import type { BoxDto, BundleDto, CartonDto } from '../types/visualization';
 import { getCartonItemPosition, getCartonLayout } from '../utils/cartonLayout';
 import type { CartonLayout } from '../utils/cartonLayout';
 import { getCartonCamera } from '../utils/cartonCamera';
+import MeasurementLabels, { MeasurementLabelOverlay } from './MeasurementLabels';
 
 function CartonCamera({ layout }: { layout: CartonLayout }) {
   const size = useThree(state => state.size);
@@ -86,6 +87,7 @@ function BundlesAboveCarton({ layout }: { layout: CartonLayout }) {
 }
 
 export default function CartonViewThreeJS({ carton, box, bundle }: { carton: CartonDto; box: BoxDto; bundle: BundleDto }) {
+  const labelElements = useRef<(HTMLDivElement | null)[]>([null, null, null]);
   const layout = getCartonLayout(carton, box, bundle);
   if (!layout.valid) {
     return <div role="status" style={{ padding: 16, color: '#666' }}>Koli yerleşim ölçüleri veya adetleri eksik ya da geçersiz.</div>;
@@ -93,7 +95,7 @@ export default function CartonViewThreeJS({ carton, box, bundle }: { carton: Car
   const cartonWidth = layout.outer[1];
   const cartonThickness = layout.outer[2];
   const cartonHeight = layout.outer[3];
-  const axisLabels = { 1: layout.axes[0], 2: layout.axes[1], 3: layout.axes[2] };
+  const measurements = [layout.axes[0], layout.axes[2], layout.axes[1]];
   return (
     <div style={{ width: '100%', height: '100%', minHeight: 0, display: 'flex', alignItems: 'flex-start', justifyContent: 'center', position: 'relative' }}>
       <Canvas
@@ -101,6 +103,13 @@ export default function CartonViewThreeJS({ carton, box, bundle }: { carton: Car
         style={{ background: 'white' }}
       >
         <CartonCamera layout={layout} />
+        <MeasurementLabels elements={labelElements} bounds={layout.fits ? {
+          min: [-layout.total[0] * 0.45, cartonHeight / 2 + 10, -layout.total[1] * 0.45],
+          max: [layout.total[0] * 0.45, cartonHeight / 2 + 10 + layout.total[2] * 0.9, layout.total[1] * 0.45],
+        } : {
+          min: [-cartonWidth / 2, -cartonHeight / 2, -cartonThickness / 2],
+          max: [cartonWidth / 2, cartonHeight / 2, cartonThickness / 2],
+        }} />
         {/* Carton outer box as white wireframe */}
         <mesh position={[0, 0, 0]}>
           <boxGeometry args={[cartonWidth, cartonHeight, cartonThickness]} />
@@ -116,68 +125,10 @@ export default function CartonViewThreeJS({ carton, box, bundle }: { carton: Car
         {/* No OrbitControls: view is fixed */}
       </Canvas>
 
-      <div style={{
-        position: 'absolute',
-        top: 0,
-        left: 0,
-        width: '100%',
-        height: '100%',
-        pointerEvents: 'none',
-        zIndex: 10
-      }}>
-        <div style={{
-          position: 'absolute',
-          right: '70%',
-          top: '71%',
-          transform: 'translateY(-50%)',
-          backgroundColor: 'rgba(255, 255, 255, 0.95)',
-          padding: '2px 4px',
-          borderRadius: '2px',
-          fontSize: '10px',
-          fontWeight: 'bold',
-          color: axisLabels[1].color,
-          border: `1px solid ${axisLabels[1].color}`,
-          boxShadow: '0 1px 2px rgba(0,0,0,0.2)',
-          whiteSpace: 'nowrap'
-        }}>
-          {`${axisLabels[1].label}: ${axisLabels[1].count} x ${axisLabels[1].dim.toFixed(1)} = ${(axisLabels[1].count * axisLabels[1].dim).toFixed(1)}`}
-        </div>
-
-        <div style={{
-          position: 'absolute',
-          top: 'calc(50% - 12px)',
-          left: '20%',
-          transform: 'translateX(-50%)',
-          backgroundColor: 'rgba(255, 255, 255, 0.95)',
-          padding: '2px 4px',
-          borderRadius: '2px',
-          fontSize: '10px',
-          fontWeight: 'bold',
-          color: axisLabels[3].color,
-          border: `1px solid ${axisLabels[3].color}`,
-          boxShadow: '0 1px 2px rgba(0,0,0,0.2)',
-          whiteSpace: 'nowrap'
-        }}>
-          {`${axisLabels[3].label}: ${axisLabels[3].count} x ${axisLabels[3].dim.toFixed(1)} = ${(axisLabels[3].count * axisLabels[3].dim).toFixed(1)}`}
-        </div>
-
-        <div style={{
-          position: 'absolute',
-          right: '18%',
-          top: '67%',
-          backgroundColor: 'rgba(255, 255, 255, 0.95)',
-          padding: '2px 4px',
-          borderRadius: '2px',
-          fontSize: '10px',
-          fontWeight: 'bold',
-          color: axisLabels[2].color,
-          border: `1px solid ${axisLabels[2].color}`,
-          boxShadow: '0 1px 2px rgba(0,0,0,0.2)',
-          whiteSpace: 'nowrap'
-        }}>
-          {`${axisLabels[2].label}: ${axisLabels[2].count} x ${axisLabels[2].dim.toFixed(1)} = ${(axisLabels[2].count * axisLabels[2].dim).toFixed(1)}`}
-        </div>
-      </div>
+      <MeasurementLabelOverlay elements={labelElements} labels={measurements.map(axis => ({
+        text: `${axis.label}: ${axis.count} x ${axis.dim.toFixed(1)} = ${(axis.count * axis.dim).toFixed(1)}`,
+        color: axis.color,
+      }))} />
     </div>
   );
 }
