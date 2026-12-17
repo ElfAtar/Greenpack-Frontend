@@ -258,7 +258,7 @@ const Visualization: React.FC = () => {
               paddingBottom: '4px'
             }}>
               {visualizationData
-                ? `Koli (${visualizationData.carton.cartonHeight.toFixed(0)}x${visualizationData.carton.cartonThickness.toFixed(0)}x${visualizationData.carton.cartonWidth.toFixed(0)})`
+                ? `Koli (${visualizationData.carton.cartonWidth.toFixed(0)}x${visualizationData.carton.cartonThickness.toFixed(0)}x${visualizationData.carton.cartonHeight.toFixed(0)})`
                 : 'Koli'}
             </h3>
             <div style={{ 
