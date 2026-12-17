@@ -2882,8 +2882,8 @@ const Result: React.FC = () => {
                       Manuel Kolileme Boşlukları
                     </div>
                     <div style={{ fontSize: '11px', color: '#6c757d' }}>
-                      <div>Genişlik: {defaultValues.HandGapWidth}</div>
-                      <div>Kalınlık: {defaultValues.HandGapThickness}</div>
+                      <div>En: {defaultValues.HandGapWidth}</div>
+                      <div>Boy: {defaultValues.HandGapThickness}</div>
                       <div>Yükseklik: {defaultValues.HandGapHeight}</div>
                     </div>
                   </div>
@@ -2899,8 +2899,8 @@ const Result: React.FC = () => {
                       Makine Kolileme Boşlukları
                     </div>
                     <div style={{ fontSize: '11px', color: '#6c757d' }}>
-                      <div>Genişlik: {defaultValues.MachineGapWidth}</div>
-                      <div>Kalınlık: {defaultValues.MachineGapThickness}</div>
+                      <div>En: {defaultValues.MachineGapWidth}</div>
+                      <div>Boy: {defaultValues.MachineGapThickness}</div>
                       <div>Yükseklik: {defaultValues.MachineGapHeight}</div>
                     </div>
                   </div>

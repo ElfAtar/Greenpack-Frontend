@@ -509,7 +509,7 @@ const DefaultValuesPage: React.FC = () => {
                         color: '#333',
                         fontSize: '13px'
                       }}>
-                        Genişlik (mm)
+                        En (mm)
                       </label>
                       <input
                         type="number"
@@ -534,7 +534,7 @@ const DefaultValuesPage: React.FC = () => {
                         color: '#333',
                         fontSize: '13px'
                       }}>
-                        Kalınlık (mm)
+                        Boy (mm)
                       </label>
                       <input
                         type="number"
@@ -598,7 +598,7 @@ const DefaultValuesPage: React.FC = () => {
                         color: '#333',
                         fontSize: '13px'
                       }}>
-                        Genişlik (mm)
+                        En (mm)
                       </label>
                       <input
                         type="number"
@@ -623,7 +623,7 @@ const DefaultValuesPage: React.FC = () => {
                         color: '#333',
                         fontSize: '13px'
                       }}>
-                        Kalınlık (mm)
+                        Boy (mm)
                       </label>
                       <input
                         type="number"

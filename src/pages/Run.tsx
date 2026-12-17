@@ -1625,16 +1625,16 @@ const Run: React.FC = () => {
                  <div style={{ marginBottom: 12 }}>
                    <strong style={{ color: '#1976d2' }}>🔧 El Kolileme Boşlukları:</strong>
                    <div style={{ marginLeft: 12, marginTop: 4 }}>
-                     <div>• Genişlik Boşluğu: {defaultValues.handGapWidth} mm</div>
-                     <div>• Kalınlık Boşluğu: {defaultValues.handGapThickness} mm</div>
+                     <div>• En Boşluğu: {defaultValues.handGapWidth} mm</div>
+                     <div>• Boy Boşluğu: {defaultValues.handGapThickness} mm</div>
                      <div>• Yükseklik Boşluğu: {defaultValues.handGapHeight} mm</div>
                    </div>
                  </div>
                                    <div style={{ marginBottom: 12 }}>
                     <strong style={{ color: '#1976d2' }}>🏭 Makine Kolileme Boşlukları:</strong>
                     <div style={{ marginLeft: 12, marginTop: 4 }}>
-                      <div>• Genişlik Boşluğu: {defaultValues.machineGapWidth} mm</div>
-                      <div>• Kalınlık Boşluğu: {defaultValues.machineGapThickness} mm</div>
+                      <div>• En Boşluğu: {defaultValues.machineGapWidth} mm</div>
+                      <div>• Boy Boşluğu: {defaultValues.machineGapThickness} mm</div>
                       <div>• Yükseklik Boşluğu: {defaultValues.machineGapHeight} mm</div>
                     </div>
                   </div>
@@ -2120,7 +2120,7 @@ const Run: React.FC = () => {
                         color: '#333',
                         fontSize: '14px'
                       }}>
-                        Genişlik Boşluğu (mm)
+                        En Boşluğu (mm)
                       </label>
                       <input
                         type="number"
@@ -2147,7 +2147,7 @@ const Run: React.FC = () => {
                         color: '#333',
                         fontSize: '14px'
                       }}>
-                        Kalınlık Boşluğu (mm)
+                        Boy Boşluğu (mm)
                       </label>
                       <input
                         type="number"
@@ -2217,7 +2217,7 @@ const Run: React.FC = () => {
                         color: '#333',
                         fontSize: '14px'
                       }}>
-                        Genişlik Boşluğu (mm)
+                        En Boşluğu (mm)
                       </label>
                       <input
                         type="number"
@@ -2244,7 +2244,7 @@ const Run: React.FC = () => {
                         color: '#333',
                         fontSize: '14px'
                       }}>
-                        Kalınlık Boşluğu (mm)
+                        Boy Boşluğu (mm)
                       </label>
                       <input
                         type="number"
