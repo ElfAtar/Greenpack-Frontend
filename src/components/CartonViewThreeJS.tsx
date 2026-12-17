@@ -145,7 +145,7 @@ export default function CartonViewThreeJS({ carton, box, bundle }: { carton: Car
 
         <div style={{
           position: 'absolute',
-          top: '50%',
+          top: 'calc(50% - 12px)',
           left: '20%',
           transform: 'translateX(-50%)',
           backgroundColor: 'rgba(255, 255, 255, 0.95)',
